@@ -1,5 +1,5 @@
-#include <stdio.h>
-static const char *GetInput();
+// #include <stdio.h>
+const char *GetInput();
 
 int main()
 {
@@ -34,10 +34,10 @@ int main()
       shift *= -1;
 
     dial += shift;
-    while (dial < 0)
-      dial += 100;
-    while (dial >= 100)
-      dial -= 100;
+
+    // wrap to [0;99] range
+    dial += 1000;
+    dial %= 100;
 
     if (dial == 0)
       zero_count += 1;
@@ -50,7 +50,7 @@ int main()
   return zero_count;
 }
 
-static const char *GetInput()
+const char *GetInput()
 {
 #if 0
   return
