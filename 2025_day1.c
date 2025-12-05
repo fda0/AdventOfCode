@@ -1,6 +1,11 @@
 // #include <stdio.h>
 const char *GetInput();
 
+static inline int wrap100(int x) {
+  int r = x % 100;
+  return r + (r >> 31 & 100);
+}
+
 int main()
 {
   const char *input = GetInput();
@@ -34,7 +39,7 @@ int main()
       shift *= -1;
 
     dial += shift;
-    dial = (dial % 100 + 100) % 100;
+    dial = wrap100(dial);
 
     if (dial == 0)
       zero_count += 1;
