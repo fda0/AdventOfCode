@@ -34,10 +34,7 @@ int main()
       shift *= -1;
 
     dial += shift;
-
-    // wrap to [0;99] range
-    dial += 1000;
-    dial %= 100;
+    dial = (dial % 100 + 100) % 100;
 
     if (dial == 0)
       zero_count += 1;
